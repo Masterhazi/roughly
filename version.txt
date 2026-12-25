@@ -1,0 +1,11 @@
+# What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
+# code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
+code: 162
+name: 1.0 alpha
+new: The first Roughly for friends.
+# A word to everybody, with its own button, until they have used it. Only for builds below message-below.
+# message-id: play-store
+# message: Roughly is in the Play Store now. Please get it from there: from now on it is kept up to date for you.
+# message-button: Open the Play Store
+# message-link: https://play.google.com/store/apps/details?id=com.masterhazi.roughly
+# message-below: 999

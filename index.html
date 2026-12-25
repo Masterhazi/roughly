@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SxqM7dSE5mwHwembG+BOrIEN7AqgBCLRXp5y3KzOFVk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4UbqFKz52a3I/CoMZ4WwgGQCMaLijvxsYczzwO4r7Yg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Open a Roughly board</title>
 <meta name="description" content="Somebody sent you a board from Roughly? Pick the file here and it comes alive.">
 <meta name="robots" content="noindex">
@@ -21,7 +21,8 @@ html,body{margin:0;font-family:ui-rounded,"Segoe UI",Roboto,system-ui,sans-serif
 #flat .btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;border-radius:12px;padding:12px 18px}
 body.live{overflow:hidden;position:fixed;inset:0}
 body.live #flat{display:none}
-#desk{display:none;position:fixed;inset:0;touch-action:none;cursor:grab;background:#fff}
+#desk{display:none;position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#fff;-webkit-user-select:none;user-select:none}
+#desk canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
 body.live #desk{display:block}
 #desk.held{cursor:grabbing}
 .bar{position:fixed;display:none;align-items:center;gap:4px;background:var(--glass);border:1.5px solid var(--edge);border-radius:14px;padding:5px;z-index:4;max-width:calc(100vw - 16px)}
@@ -68,13 +69,24 @@ body.live #start{display:none}
 #start li{padding:7px 0 7px 6px}
 #start li::marker{font-weight:800;color:#0f5a34}
 #start b{font-weight:750}
+#start header a{margin-left:auto;font-size:19px;font-weight:700;letter-spacing:0;color:var(--purple);background:#fff6d6;border-radius:14px;padding:12px 18px;text-decoration:none}
+#start .get{background:#ffd6e6;padding:40px 0 60px;scroll-margin-top:0}
+#start .get h2{font-size:clamp(38px,8vw,64px);letter-spacing:-.03em;color:#a01257;margin:0 0 12px}
+#start .get .lead{margin:0}
+#start .get .go{background:#c2185b;color:#fff;text-decoration:none;flex-direction:column;gap:5px;margin:26px 0 30px}
+#start .get .go:hover{background:#a01257}
+#start .get .go small{font-size:17px;font-weight:500}
+#start .get li::marker{color:#a01257}
+#start .get .stay{max-width:36em;font-size:19px}
+#start .get .stay a{color:#a01257;font-weight:700}
+#start .go:focus-visible,#start a:focus-visible{outline:4px solid #17245a;outline-offset:3px}
 #pick{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media(min-width:900px){#start .how .in{display:grid;grid-template-columns:300px 1fr;gap:30px}#start .go{width:auto;min-width:330px;display:inline-flex}}
 @media(prefers-reduced-motion:reduce){#start *{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <main id="start">
-<div class="in"><header><svg viewBox="29 29 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"><path d="M32.67,39.33 C34.44,37.68 36.22,36.03 38.00,34.85 C39.78,33.68 41.56,33.00 43.33,33.00 C45.11,33.00 46.89,33.68 48.67,34.85 C50.44,36.03 52.22,37.68 54.00,39.33 C55.78,40.99 57.56,42.64 59.33,43.81 C61.11,44.98 62.89,45.67 64.67,45.67 C66.44,45.67 68.22,44.98 70.00,43.81 C71.78,42.64 73.56,40.99 75.33,39.33"/><path d="M32.67,48.33 C34.44,47.18 36.22,46.04 38.00,45.22 C39.78,44.41 41.56,43.93 43.33,43.93 C45.11,43.93 46.89,44.41 48.67,45.22 C50.44,46.04 52.22,47.18 54.00,48.33 C55.78,49.49 57.56,50.63 59.33,51.44 C61.11,52.26 62.89,52.73 64.67,52.73 C66.44,52.73 68.22,52.26 70.00,51.44 C71.78,50.63 73.56,49.49 75.33,48.33"/><path d="M32.67,56.67 C34.44,56.00 36.22,55.34 38.00,54.88 C39.78,54.41 41.56,54.13 43.33,54.13 C45.11,54.13 46.89,54.41 48.67,54.88 C50.44,55.34 52.22,56.00 54.00,56.67 C55.78,57.33 57.56,57.99 59.33,58.46 C61.11,58.93 62.89,59.20 64.67,59.20 C66.44,59.20 68.22,58.93 70.00,58.46 C71.78,57.99 73.56,57.33 75.33,56.67"/><path d="M32.67,64.00 C34.44,63.74 36.22,63.48 38.00,63.29 C39.78,63.11 41.56,63.00 43.33,63.00 C45.11,63.00 46.89,63.11 48.67,63.29 C50.44,63.48 52.22,63.74 54.00,64.00 C55.78,64.26 57.56,64.52 59.33,64.71 C61.11,64.89 62.89,65.00 64.67,65.00 C66.44,65.00 68.22,64.89 70.00,64.71 C71.78,64.52 73.56,64.26 75.33,64.00"/><path d="M32.67,71.00 C34.44,71.00 36.22,71.00 38.00,71.00 C39.78,71.00 41.56,71.00 43.33,71.00 C45.11,71.00 46.89,71.00 48.67,71.00 C50.44,71.00 52.22,71.00 54.00,71.00 C55.78,71.00 57.56,71.00 59.33,71.00 C61.11,71.00 62.89,71.00 64.67,71.00 C66.44,71.00 68.22,71.00 70.00,71.00 C71.78,71.00 73.56,71.00 75.33,71.00"/></g></svg>Roughly</header>
+<div class="in"><header><svg viewBox="29 29 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"><path d="M32.67,39.33 C34.44,37.68 36.22,36.03 38.00,34.85 C39.78,33.68 41.56,33.00 43.33,33.00 C45.11,33.00 46.89,33.68 48.67,34.85 C50.44,36.03 52.22,37.68 54.00,39.33 C55.78,40.99 57.56,42.64 59.33,43.81 C61.11,44.98 62.89,45.67 64.67,45.67 C66.44,45.67 68.22,44.98 70.00,43.81 C71.78,42.64 73.56,40.99 75.33,39.33"/><path d="M32.67,48.33 C34.44,47.18 36.22,46.04 38.00,45.22 C39.78,44.41 41.56,43.93 43.33,43.93 C45.11,43.93 46.89,44.41 48.67,45.22 C50.44,46.04 52.22,47.18 54.00,48.33 C55.78,49.49 57.56,50.63 59.33,51.44 C61.11,52.26 62.89,52.73 64.67,52.73 C66.44,52.73 68.22,52.26 70.00,51.44 C71.78,50.63 73.56,49.49 75.33,48.33"/><path d="M32.67,56.67 C34.44,56.00 36.22,55.34 38.00,54.88 C39.78,54.41 41.56,54.13 43.33,54.13 C45.11,54.13 46.89,54.41 48.67,54.88 C50.44,55.34 52.22,56.00 54.00,56.67 C55.78,57.33 57.56,57.99 59.33,58.46 C61.11,58.93 62.89,59.20 64.67,59.20 C66.44,59.20 68.22,58.93 70.00,58.46 C71.78,57.99 73.56,57.33 75.33,56.67"/><path d="M32.67,64.00 C34.44,63.74 36.22,63.48 38.00,63.29 C39.78,63.11 41.56,63.00 43.33,63.00 C45.11,63.00 46.89,63.11 48.67,63.29 C50.44,63.48 52.22,63.74 54.00,64.00 C55.78,64.26 57.56,64.52 59.33,64.71 C61.11,64.89 62.89,65.00 64.67,65.00 C66.44,65.00 68.22,64.89 70.00,64.71 C71.78,64.52 73.56,64.26 75.33,64.00"/><path d="M32.67,71.00 C34.44,71.00 36.22,71.00 38.00,71.00 C39.78,71.00 41.56,71.00 43.33,71.00 C45.11,71.00 46.89,71.00 48.67,71.00 C50.44,71.00 52.22,71.00 54.00,71.00 C55.78,71.00 57.56,71.00 59.33,71.00 C61.11,71.00 62.89,71.00 64.67,71.00 C66.44,71.00 68.22,71.00 70.00,71.00 C71.78,71.00 73.56,71.00 75.33,71.00"/></g></svg>Roughly<a href="#get">Get Roughly</a></header>
 <h1>Somebody sent you a board.</h1>
 <p class="lead">Pick the file and it comes alive. You can zoom around, tap the arrows, open every page and listen to what was recorded.</p>
 <button class="go" id="go" type="button"><svg viewBox="29 34 50 40" aria-hidden="true"><path/><path/><path/></svg><span id="word">Choose the file</span></button>
@@ -83,9 +95,16 @@ body.live #start{display:none}
 <p class="stay">It stays on your device. This page has no way to send it anywhere.</p></div>
 <section class="how"><div class="in"><h2>Where is the file?</h2>
 <ol><li>Open it where you got it, in WhatsApp or Mail. Tap <b>Share</b>, then <b>Save to Files</b>.</li><li>Come back here and tap <b>Choose the file</b>.</li><li>Pick the one that ends in <b>.html</b>.</li></ol></div></section>
+<section class="get" id="get"><div class="in"><h2>Get Roughly</h2>
+<p class="lead">Endless boards and notebooks for your pen. It is free, without ads and without an account. For Android tablets with Android 11 or newer.</p>
+<a class="go" href="Roughly.apk" download>Get Roughly<small>Version 1.0 alpha, 34 MB</small></a>
+<ol><li>Tap <b>Get Roughly</b> and open the file when it has arrived.</li><li>The first time, Android asks whether your browser may install apps. Allow it, then tap <b>Install</b>.</li><li>Open Roughly. Two boards show you around.</li></ol>
+<p class="stay">You have Roughly already? Install the new one over it: your notes stay as they are.</p>
+<p class="stay">This is an early version, so connect your cloud in the menu: then everything is backed up once a day. Answers to sums are basic maths for now.</p>
+<p class="stay">Android says it doesn’t fit your tablet? Then take <a href="Roughly-older-tablets.apk" download>the one for older tablets</a>.</p></div></section>
 </main>
 <div id="flat"></div>
-<canvas id="desk" tabindex="0" aria-label="The board. Drag to move, pinch or scroll to zoom, tap a card to open it."></canvas>
+<div id="desk" tabindex="0" role="application" aria-label="The board. Drag to move, pinch or scroll to zoom, tap a card to open it."></div>
 <div id="book"></div>
 <div id="tell" role="alertdialog" aria-labelledby="told" hidden><p id="told"></p><button id="ok">OK</button></div>
 <div class="bar" id="top"><button id="back" hidden aria-label="Back">&#8592; Back</button><span class="name" id="name"></span></div>
@@ -93,7 +112,7 @@ body.live #start{display:none}
 
 <script>(()=>{'use strict';
 const start=()=>{const $=i=>document.getElementById(i);
-let V;try{V=JSON.parse($('view').textContent);if(!window.Path2D||!$('desk').getContext)throw 0}catch(e){return}
+let V;try{V=JSON.parse($('view').textContent);if(!window.Path2D||!document.createElement('canvas').getContext)throw 0}catch(e){return}
 const bytes=id=>{const e=$(id);if(!e)return null;const s=atob(e.textContent.trim()),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b};
 // ---- the ink: true outlines of every stroke
 const INK={};
@@ -105,58 +124,82 @@ const INK={};
 const pathOf=window.__path;delete window.__path;
 // ---- pictures
 const pics={};let waiting=0;
-const pic=src=>{if(!src)return null;let i=pics[src];if(!i){i=pics[src]=new Image();waiting++;i.onload=i.onerror=()=>{waiting--;soon()};i.src=src}return i.complete&&i.naturalWidth?i:null};
-const pageImg=id=>{const f=$('p'+id);if(!f)return null;const i=f.querySelector('img');if(i.loading==='lazy')i.loading='eager';if(!i.complete){i.onload=soon;return null}return i.naturalWidth?i:null};
+const pic=src=>{if(!src)return null;let i=pics[src];if(!i){i=pics[src]=new Image();waiting++;i.onload=i.onerror=()=>{waiting--;ver++;soon()};i.src=src}return i.complete&&i.naturalWidth?i:null};
+const pageImg=id=>{const f=$('p'+id);if(!f)return null;const i=f.querySelector('img');if(i.loading==='lazy')i.loading='eager';if(!i.complete){if(!i.asked){i.asked=1;waiting++;i.onload=i.onerror=()=>{waiting--;ver++;soon()}}return null}return i.naturalWidth?i:null};
 // ---- where we are
-const C=$('desk'),g=C.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)');
-let W=0,H=0,D=1,board=V.kind==='board'?V.root:null,view={x:0,y:0,k:1},views={},trail=[],reading=null,lit=null,litTill=0,anim=0,snap=null,slow=false,raf=0,moving=0;
+const C=$('desk'),R=matchMedia('(prefers-reduced-motion: reduce)');
+let W=0,H=0,D=1,board=V.kind==='board'?V.root:null,view={x:0,y:0,k:1},views={},trail=[],reading=null,lit=null,litTill=0,anim=0,raf=0,moving=0,flying=false,stale=false,ver=0;
 const B=()=>V.boards[board];
-const size=()=>{const w=innerWidth,h=innerHeight;D=Math.min(devicePixelRatio||1,2.5);if(w*h*D*D>9e6)D=Math.sqrt(9e6/(w*h));C.width=Math.round(w*D);C.height=Math.round(h*D);C.style.width=w+'px';C.style.height=h+'px';W=w;H=h;snap=null};
+const size=()=>{W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2.5);if(W*H*D*D>9e6)D=Math.sqrt(9e6/(W*H));ver++;for(const o of all)o.on=null};
 const fit=(b,most=1.4)=>{const w=b[2]-b[0],h=b[3]-b[1],k=Math.min((W-32)/w,(H-140)/h,most);return{k,x:W/2-(b[0]+w/2)*k,y:70+(H-140)/2-(b[1]+h/2)*k}};
-const soon=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
-function draw(){
- if(!board||reading)return;const now=performance.now();
- g.setTransform(1,0,0,1,0,0);
- if(moving&&snap&&slow){g.fillStyle='#fff';g.fillRect(0,0,C.width,C.height);const q=view.k/snap.k;g.setTransform(q,0,0,q,(view.x-snap.x*q)*D,(view.y-snap.y*q)*D);g.drawImage(snap.c,0,0);return}
- const b=B(),L=V.looks[b.look]||{},k=view.k*D,ox=view.x*D,oy=view.y*D,seen=[-view.x/view.k,-view.y/view.k,(W-view.x)/view.k,(H-view.y)/view.k],inView=q=>q[0]<seen[2]&&q[2]>seen[0]&&q[1]<seen[3]&&q[3]>seen[1];
- g.fillStyle='#fff';g.fillRect(0,0,C.width,C.height);
+// ---- pictures of the board. Drawing all of it anew for every step of a finger is too much for most tablets (the pattern alone covers millions
+// of dots). So, like a map: a sharp picture of what the screen shows, a coarse one of what lies around it, and while something moves the browser
+// only shifts and scales the two. When it rests, the sharp one is drawn again. A third is for flying: the place it goes to, sharp already.
+const layer=()=>{const c=C.appendChild(document.createElement('canvas'));return{c,g:c.getContext('2d'),on:null,x:0,y:0,s:1,d:1,ver:-1,when:0}};
+const wide=layer();let next=layer(),near=layer();const all=[wide,next,near];
+/** Where the board's [x, y] lies in a layer's top left corner, s: dots to a unit, d: dots to a point of the screen when it was drawn. */
+const lay=(o,x,y,s,d,w,h,fine)=>{const c=o.c;w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));if(c.width!==w||c.height!==h){c.width=w;c.height=h;c.style.width=w/d+'px';c.style.height=h/d+'px'}else if(o.d!==d){c.style.width=w/d+'px';c.style.height=h/d+'px'}
+ o.x=x;o.y=y;o.s=s;o.d=d;o.on=board;o.ver=ver;o.when=performance.now();paint(o.g,w,h,x,y,s,fine)};
+const sharp=(o,v)=>lay(o,-v.x/v.k,-v.y/v.k,v.k*D,D,W*D,H*D,true);
+/** Three screens wide and high, or whatever [box] a flight crosses. */
+const around=(most,box)=>{const b=box||[(-view.x-W)/view.k,(-view.y-H)/view.k,(2*W-view.x)/view.k,(2*H-view.y)/view.k],w=b[2]-b[0],h=b[3]-b[1],s=Math.min(view.k*Math.min(D,1),Math.sqrt(most/(w*h)));lay(wide,b[0],b[1],s,1,w*s,h*s,false)};
+const covers=(o,m)=>o.on===board&&view.x+o.x*view.k<=-m*W&&view.y+o.y*view.k<=-m*H&&view.x+(o.x+o.c.width/o.s)*view.k>=W*(1+m)&&view.y+(o.y+o.c.height/o.s)*view.k>=H*(1+m);
+/** Puts the pictures where the view is now. Costs next to nothing. */
+const show=()=>{if(moving&&!flying&&!covers(wide,0)&&performance.now()-wide.when>300)around(1.5e6);
+ for(const o of all){const t=o.c.style;if(o.on!==board||o===next&&!flying){t.visibility='hidden';continue}const q=view.k*o.d/o.s,x=view.x+o.x*view.k,y=view.y+o.y*view.k;t.visibility='visible';t.zIndex=o===wide?0:o.s>=(o===near?next:near).s?2:1;t.transform=Math.abs(q-1)<1e-6&&Math.abs(x)<1e-3&&Math.abs(y)<1e-3?'none':`translate(${x}px,${y}px) scale(${q})`}};
+const widen=()=>{clearTimeout(widen.t);widen.t=setTimeout(()=>{if(moving||reading||!board)return;if(wide.ver!==ver||!covers(wide,.4)||wide.s<view.k*Math.min(D,1)*.3)around(4e6);show()},120)};
+/** Something changed: draw it, once, with the next picture. While it moves, only afterwards. */
+const soon=()=>{stale=true;step()},step=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+const rest=()=>{clearTimeout(rest.t);rest.t=setTimeout(()=>{moving=0;soon()},110)};
+function draw(){if(!board||reading)return;if(!moving&&stale){stale=false;sharp(near,view);widen()}show()}
+const back0=c=>{const n=parseInt((c||'#ffffff').slice(1),16);return`rgb(${[16,8,0].map(b=>Math.round(255-(255-(n>>b&255))*.47)).join()})`};
+function paint(g,pw,ph,x0,y0,k,fine){
+ const now=performance.now(),b=B(),L=V.looks[b.look]||{},ox=-x0*k,oy=-y0*k,seen=[x0,y0,x0+pw/k,y0+ph/k],inView=q=>q[0]<seen[2]&&q[2]>seen[0]&&q[1]<seen[3]&&q[3]>seen[1];
+ C.style.backgroundColor=back0(L.pale);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(0,0,pw,ph);
  const t=pic(L.tile);
- if(t){if(!L.pat)L.pat=g.createPattern(t,'repeat');const z=480/t.naturalWidth*k;if(z*t.naturalWidth>24){g.save();L.pat.setTransform(new DOMMatrix([z,0,0,z,ox,oy]));g.globalAlpha=.47;g.fillStyle=L.pat;g.fillRect(0,0,C.width,C.height);g.restore()}else{g.globalAlpha=.47;g.fillStyle=L.pale;g.fillRect(0,0,C.width,C.height);g.globalAlpha=1}}
- g.setTransform(k,0,0,k,ox,oy);g.imageSmoothingQuality='high';
+ if(t){if(!L.pat){const o=document.createElement('canvas'),h=o.getContext('2d');o.width=t.naturalWidth;o.height=t.naturalHeight;h.fillStyle='#fff';h.fillRect(0,0,o.width,o.height);h.globalAlpha=.47;h.drawImage(t,0,0);L.pat=g.createPattern(o,'repeat')}const z=480/t.naturalWidth*k;if(z*t.naturalWidth>24){L.pat.setTransform(new DOMMatrix([z,0,0,z,ox,oy]));g.fillStyle=L.pat;g.fillRect(0,0,pw,ph)}else{g.globalAlpha=.47;g.fillStyle=L.pale;g.fillRect(0,0,pw,ph);g.globalAlpha=1}}
+ g.setTransform(k,0,0,k,ox,oy);g.imageSmoothingQuality=fine?'high':'low';
  const flat=new Set(b.cards.filter(c=>c.shows).map(c=>c.id));
  for(const q of b.pieces)if(!flat.has(q.id)&&inView(q.at)){const i=pic(q.img);if(i)g.drawImage(i,q.at[0],q.at[1],q.at[2]-q.at[0],q.at[3]-q.at[1])}
  // the ink under pages, as in the app; highlighter as one see-through layer
- const S=INK[board]||[],on=playing,part=on?(V.sounds[on.i]?on.i+1:0):0,time=on?on.a.currentTime*1000:0;
+ const S=INK[board]||[],on=fine?playing:null,part=on?(V.sounds[on.i]?on.i+1:0):0,time=on?on.a.currentTime*1000:0;
  const vis=S.filter(s=>s.r>seen[0]&&s.l<seen[2]&&s.b>seen[1]&&s.t<seen[3]);
  const hi=vis.filter(s=>s.hi);
- if(hi.length){const o=draw.layer||(draw.layer=document.createElement('canvas'));if(o.width!==C.width||o.height!==C.height){o.width=C.width;o.height=C.height}const h=o.getContext('2d');h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,o.width,o.height);h.setTransform(k,0,0,k,ox,oy);for(const s of hi){h.fillStyle=s.c;h.fill(pathOf(s))}g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=.4;g.drawImage(o,0,0);g.restore()}
+ if(hi.length){const o=paint.layer||(paint.layer=document.createElement('canvas'));if(o.width<pw||o.height<ph){o.width=Math.max(o.width,pw);o.height=Math.max(o.height,ph)}const h=o.getContext('2d');h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,pw,ph);h.setTransform(k,0,0,k,ox,oy);for(const s of hi){h.fillStyle=s.c;h.fill(pathOf(s))}g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=.4;g.drawImage(o,0,0,pw,ph,0,0,pw,ph);g.restore()}
  for(const s of vis){if(s.hi)continue;const tiny=(s.r-s.l+s.b-s.t)*k<1.2;if(tiny)continue;g.globalAlpha=s.a*(part&&s.who===part&&s.at>time?.2:1);g.fillStyle=s.c;g.fill(pathOf(s))}
  g.globalAlpha=1;
  if(b.sums){const i=pic(b.sums.img);if(i)g.drawImage(i,b.sums.at[0],b.sums.at[1],b.sums.at[2]-b.sums.at[0],b.sums.at[3]-b.sums.at[1])}
  for(const c of b.cards)if(c.shows&&inView(c.box)){const q=c.in;g.fillStyle='#35134f24';g.fillRect(q[0]+3,q[1]+5,q[2]-q[0],q[3]-q[1]);g.fillStyle='#fff';g.fillRect(q[0],q[1],q[2]-q[0],q[3]-q[1]);const i=pageImg(c.shows);if(i)g.drawImage(i,q[0],q[1],q[2]-q[0],q[3]-q[1])}
  for(const q of b.pieces)if(flat.has(q.id)&&inView(q.at)){const i=pic(q.img);if(i)g.drawImage(i,q.at[0],q.at[1],q.at[2]-q.at[0],q.at[3]-q.at[1])}
  g.lineCap=g.lineJoin='round';
- for(const a of b.arrows){const c=a.c;g.strokeStyle=a.color;g.lineWidth=a.w*(lit&&now<litTill&&(a.a===lit||a.b===lit)?1.5:1);g.beginPath();g.moveTo(c[0],c[1]);g.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);const ch=Math.hypot(c[6]-c[0],c[7]-c[1]),z=Math.min(22,Math.max(Math.min(14,ch*.3),ch*.09));let u=0;for(let i=24;i>=0;i--){const p=at(c,i/24);if(Math.hypot(p[0]-c[6],p[1]-c[7])>=z){u=i/24;break}}const f=at(c,u),l=Math.hypot(c[6]-f[0],c[7]-f[1])||1,dx=(c[6]-f[0])/l,dy=(c[7]-f[1])/l,m=.86*z,n=.51*z;g.moveTo(c[6]-dx*m-dy*n,c[7]-dy*m+dx*n);g.lineTo(c[6],c[7]);g.lineTo(c[6]-dx*m+dy*n,c[7]-dy*m-dx*n);g.stroke()}
+ for(const a of b.arrows){const c=a.c;g.strokeStyle=a.color;g.lineWidth=a.w*(fine&&lit&&now<litTill&&(a.a===lit||a.b===lit)?1.5:1);g.beginPath();g.moveTo(c[0],c[1]);g.bezierCurveTo(c[2],c[3],c[4],c[5],c[6],c[7]);const ch=Math.hypot(c[6]-c[0],c[7]-c[1]),z=Math.min(22,Math.max(Math.min(14,ch*.3),ch*.09));let u=0;for(let i=24;i>=0;i--){const p=at(c,i/24);if(Math.hypot(p[0]-c[6],p[1]-c[7])>=z){u=i/24;break}}const f=at(c,u),l=Math.hypot(c[6]-f[0],c[7]-f[1])||1,dx=(c[6]-f[0])/l,dy=(c[7]-f[1])/l,m=.86*z,n=.51*z;g.moveTo(c[6]-dx*m-dy*n,c[7]-dy*m+dx*n);g.lineTo(c[6],c[7]);g.lineTo(c[6]-dx*m+dy*n,c[7]-dy*m-dx*n);g.stroke()}
  g.textBaseline='middle';g.textAlign='center';
  for(const f of b.flags){const q=f.box;g.fillStyle='#ffd65a';g.beginPath();if(g.roundRect)g.roundRect(q[0],q[1],q[2]-q[0],q[3]-q[1],5);else g.rect(q[0],q[1],q[2]-q[0],q[3]-q[1]);g.fill();g.fillStyle='#35134f';g.font='700 15px ui-rounded,"Segoe UI",Roboto,sans-serif';g.fillText(f.label,(q[0]+q[2])/2,(q[1]+q[3])/2+1)}
- if(lit&&now<litTill){const q=boxOf(lit);if(q){g.strokeStyle='#ffc61a';g.lineWidth=5;g.fillStyle='#ffd65a2e';g.beginPath();g.rect(q[0]-9,q[1]-9,q[2]-q[0]+18,q[3]-q[1]+18);g.fill();g.stroke()}setTimeout(soon,120)}
- const took=performance.now()-now;slow=took>18||vis.length>1000;
- if(!moving&&slow){const o=snap&&snap.c.width===C.width&&snap.c.height===C.height?snap.c:document.createElement('canvas');o.width=C.width;o.height=C.height;o.getContext('2d').drawImage(C,0,0);snap={c:o,x:view.x,y:view.y,k:view.k}}
- if(playing&&!playing.a.paused)setTimeout(soon,60);
+ if(fine&&lit&&now<litTill){const q=boxOf(lit);if(q){g.strokeStyle='#ffc61a';g.lineWidth=5;g.fillStyle='#ffd65a2e';g.beginPath();g.rect(q[0]-9,q[1]-9,q[2]-q[0]+18,q[3]-q[1]+18);g.fill();g.stroke()}clearTimeout(paint.t);paint.t=setTimeout(soon,litTill-now+30)}
+ if(fine&&playing&&!playing.a.paused)setTimeout(soon,60);
 }
 const at=(c,t)=>{const u=1-t,a=u*u*u,b=3*u*u*t,d=3*u*t*t,e=t*t*t;return[a*c[0]+b*c[2]+d*c[4]+e*c[6],a*c[1]+b*c[3]+d*c[5]+e*c[7]]};
 /** Where a place lies on the open board: itself, or the card it is in. */
 function boxOf(id){const s=V.spots[id];if(s&&s.in===board)return s.box;for(const c of B().cards)if(c.id===id)return c.box;for(const f of B().flags)if(f.to===id)return f.box;let up=s?s.in:null,n=0;while(up&&n++<20){const c=B().cards.find(c=>c.id===up);if(c)return c.box;up=V.books[up]?V.books[up].on:V.boards[up]?V.boards[up].up:(pageBook(up)||null)}return null}
 const pageBook=p=>{for(const i in V.books)if(V.books[i].pages.includes(p))return i;return null};
-const glide=(to,ms=700)=>{cancelAnimationFrame(anim);const a={...view},t0=performance.now();if(R.matches||document.hidden){Object.assign(view,to);return soon()}
+let wait=0;
+const glide=(to,ms=700)=>{cancelAnimationFrame(anim);clearTimeout(wait);clearTimeout(rest.t);const a={...view};if(R.matches||document.hidden){flying=false;moving=0;view={...to};return soon()}
  // a long way: up, over and down again, so that you see where it goes
  const dx=(W/2-a.x)/a.k-(W/2-to.x)/to.k,dy=(H/2-a.y)/a.k-(H/2-to.y)/to.k,far=Math.hypot(dx,dy)*Math.min(a.k,to.k)/Math.max(W,H),dip=Math.min(.75,Math.max(0,far-1)*.28);ms+=Math.min(900,far*160);
  const c0=[(W/2-a.x)/a.k,(H/2-a.y)/a.k],c1=[(W/2-to.x)/to.k,(H/2-to.y)/to.k];
- const f=t=>{const u=Math.min(1,(t-t0)/ms),q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,k=Math.exp(Math.log(a.k)+(Math.log(to.k)-Math.log(a.k))*q)*(1-dip*Math.sin(Math.PI*q)),x=c0[0]+(c1[0]-c0[0])*q,y=c0[1]+(c1[1]-c0[1])*q;view={k,x:W/2-x*k,y:H/2-y*k};draw();if(u<1)anim=requestAnimationFrame(f);else{Object.assign(view,to);soon()}};anim=requestAnimationFrame(f)};
+ const on=q=>{const k=Math.exp(Math.log(a.k)+(Math.log(to.k)-Math.log(a.k))*q)*(1-dip*Math.sin(Math.PI*q)),x=c0[0]+(c1[0]-c0[0])*q,y=c0[1]+(c1[1]-c0[1])*q;return{k,x:W/2-x*k,y:H/2-y*k}};
+ // All of the drawing comes before it takes off: the way there, coarse, and the place itself, sharp.
+ const m=[1e9,1e9,-1e9,-1e9];for(let i=0;i<=10;i++){const v=on(i/10);m[0]=Math.min(m[0],-v.x/v.k);m[1]=Math.min(m[1],-v.y/v.k);m[2]=Math.max(m[2],(W-v.x)/v.k);m[3]=Math.max(m[3],(H-v.y)/v.k)}
+ const ready=()=>{if(near.on!==board||stale&&!flying&&!moving){sharp(near,a);stale=false}around(1.5e6,m);sharp(next,to)};
+ let t0=0,n=0;const f=t=>{if(n<2){n++;show();anim=requestAnimationFrame(f);return}if(!t0)t0=t;const u=Math.min(1,(t-t0)/ms),q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;if(u<1){view=on(q);show();anim=requestAnimationFrame(f)}else{view={...to};flying=false;moving=0;[near,next]=[next,near];if(lit&&litTill>0){litTill=performance.now()+1300;clearTimeout(paint.t);paint.t=setTimeout(()=>{litTill=0;soon()},1330)}if(stale)soon();else{show();widen()}}};
+ const off=()=>{flying=true;moving=1;anim=requestAnimationFrame(f)};
+ // A board seen for the first time: its pictures come first, or it would fly over empty places.
+ ready();if(!waiting)return off();const asked=performance.now(),look=()=>{if(waiting&&performance.now()-asked<700){wait=setTimeout(look,30);return}ready();off()};wait=setTimeout(look,30)};
+const halt=()=>{cancelAnimationFrame(anim);clearTimeout(wait);if(flying){flying=false;rest()}};
 // ---- going places
 const say=()=>{const r=reading&&V.books[reading.book];$('name').textContent=r?r.name:board?B().name:V.name;$('back').hidden=!trail.length;$('all').hidden=!!reading;document.body.classList.toggle('reading',!!reading);document.title=$('name').textContent};
 const keep=()=>({board,view:{...view},reading,scroll:$('book').scrollTop});
-function openBoard(id,look){if(!V.boards[id])return;if(board&&!reading)views[board]={...view};reading=null;board=id;snap=null;view=look||views[id]||fit(B().all);say();soon()}
+function openBoard(id,look){if(!V.boards[id])return;if(board&&!reading)views[board]={...view};halt();moving=0;reading=null;board=id;view=look||views[id]||fit(B().all);say();soon()}
 function openBook(id,page,spot){const b=V.books[id];if(!b)return;reading={book:id};const h=$('book');h.textContent='';const on=board&&V.looks[B().look];h.style.backgroundColor=on?on.pale:'#eef0f6';const wide=Math.min(900,innerWidth-24-(b.pages.length?0:0));
  for(const p of b.pages){const f=$('p'+p);if(!f)continue;const i=f.querySelector('img'),s=document.createElement('div');s.className='sheet';s.id='o'+p;s.style.width=wide+'px';const m=document.createElement('img');m.src=i.src;m.alt=i.alt;m.width=i.width;m.height=i.height;s.append(m);
   let last=-1e9;for(const[a,z]of V.links)for(const[here,there]of[[a,z],[z,a]]){const q=V.spots[here];if(!q||!(q.in===p||here===p))continue;const tall=q.in===p?q.tall:i.height/i.width*1000,go=()=>{trail.push(keep());goTo(there)};
@@ -194,23 +237,22 @@ function tap(px,py){const x=(px-view.x)/view.k,y=(py-view.y)/view.k,b=B(),r=10/v
  if(/^https?:\/\//i.test(card.web||''))return void window.open(card.web,'_blank','noopener');
  if(card.kind==='link')tell('This is only a picture of the video. To watch all of it, ask whoever sent you this for the Roughly file, and open that in the Roughly app on an Android tablet.')}
 const P=new Map();let was=null,moved=false,down=0,fling=null;
-const settle=()=>{clearTimeout(settle.t);settle.t=setTimeout(()=>{moving=0;soon()},110)};
-C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);cancelAnimationFrame(anim);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=false;down=performance.now();fling=null}was=null;C.classList.add('held')});
+C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);halt();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=false;down=performance.now();fling=null}was=null;C.classList.add('held')});
 C.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const p=[...P.values()].slice(0,2),n=p.length,x=p.reduce((s,q)=>s+q[0],0)/n,y=p.reduce((s,q)=>s+q[1],0)/n,d=n>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0,t=performance.now();
- if(was&&was.n===n){if(!moved&&Math.hypot(x-was.sx,y-was.sy)<7&&n<2)return;moved=true;const k=Math.min(8,Math.max(.03,view.k*(d&&was.d?d/was.d:1))),q=k/view.k;view={k,x:x-(was.x-view.x)*q,y:y-(was.y-view.y)*q};const dt=Math.max(1,t-was.t);fling=n===1?[.7*(fling?fling[0]:0)+.3*(x-was.x)/dt,.7*(fling?fling[1]:0)+.3*(y-was.y)/dt,t]:null;moving=1;soon();settle();was={...was,x,y,d,t}}else was={x,y,d,n,t,sx:x,sy:y}});
+ if(was&&was.n===n){if(!moved&&Math.hypot(x-was.sx,y-was.sy)<7&&n<2)return;moved=true;const k=Math.min(8,Math.max(.03,view.k*(d&&was.d?d/was.d:1))),q=k/view.k;view={k,x:x-(was.x-view.x)*q,y:y-(was.y-view.y)*q};const dt=Math.max(1,t-was.t);fling=n===1?[.7*(fling?fling[0]:0)+.3*(x-was.x)/dt,.7*(fling?fling[1]:0)+.3*(y-was.y)/dt,t]:null;moving=1;step();rest();was={...was,x,y,d,t}}else was={x,y,d,n,t,sx:x,sy:y}});
 const up=e=>{if(!P.delete(e.pointerId))return;if(P.size){was=null;moved=true;return}C.classList.remove('held');if(!moved&&e.type==='pointerup'&&performance.now()-down<600)return tap(e.clientX,e.clientY);
- if(fling&&performance.now()-fling[2]<60&&Math.hypot(fling[0],fling[1])>.25&&!R.matches){let[vx,vy]=fling,t0=performance.now();const f=t=>{const dt=Math.min(40,t-t0);t0=t;view.x+=vx*dt;view.y+=vy*dt;const z=Math.exp(-dt/280);vx*=z;vy*=z;moving=1;settle();draw();if(Math.hypot(vx,vy)>.02)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}};
+ if(fling&&performance.now()-fling[2]<60&&Math.hypot(fling[0],fling[1])>.25&&!R.matches){let[vx,vy]=fling,t0=performance.now();const f=t=>{const dt=Math.min(40,t-t0);t0=t;view.x+=vx*dt;view.y+=vy*dt;const z=Math.exp(-dt/280);vx*=z;vy*=z;moving=1;rest();show();if(Math.hypot(vx,vy)>.02)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}};
 C.addEventListener('pointerup',up);C.addEventListener('pointercancel',up);
-C.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const zoom=e.ctrlKey||Math.abs(e.deltaY)>=60&&!e.deltaX;if(zoom){const k=Math.min(8,Math.max(.03,view.k*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))),q=k/view.k;view={k,x:e.clientX-(e.clientX-view.x)*q,y:e.clientY-(e.clientY-view.y)*q}}else{view.x-=e.deltaX;view.y-=e.deltaY}moving=1;soon();settle()},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace')return back();if(reading||!board)return;const s=90;const m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){view.x+=m[0];view.y+=m[1];soon()}else if(e.key==='+'||e.key==='-'){const q=e.key==='+'?1.25:.8;view={k:view.k*q,x:W/2-(W/2-view.x)*q,y:H/2-(H/2-view.y)*q};soon()}else if(e.key==='0')glide(fit(B().all))});
-addEventListener('resize',()=>{const c=[(W/2-view.x)/view.k,(H/2-view.y)/view.k];size();view.x=W/2-c[0]*view.k;view.y=H/2-c[1]*view.k;if(reading)openBook(reading.book);else soon()});
+C.addEventListener('wheel',e=>{e.preventDefault();halt();const zoom=e.ctrlKey||Math.abs(e.deltaY)>=60&&!e.deltaX;if(zoom){const k=Math.min(8,Math.max(.03,view.k*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)))),q=k/view.k;view={k,x:e.clientX-(e.clientX-view.x)*q,y:e.clientY-(e.clientY-view.y)*q}}else{view.x-=e.deltaX;view.y-=e.deltaY}moving=1;step();rest()},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace')return back();if(reading||!board)return;const s=90;const m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){halt();view.x+=m[0];view.y+=m[1];moving=1;step();rest()}else if(e.key==='+'||e.key==='-'){const q=e.key==='+'?1.25:.8;view={k:view.k*q,x:W/2-(W/2-view.x)*q,y:H/2-(H/2-view.y)*q};moving=1;step();rest()}else if(e.key==='0')glide(fit(B().all))});
+addEventListener('resize',()=>{halt();const c=[(W/2-view.x)/view.k,(H/2-view.y)/view.k];size();view.x=W/2-c[0]*view.k;view.y=H/2-c[1]*view.k;if(reading)openBook(reading.book);else soon()});
 // ---- the same thing, to go on with in Roughly
-if($('dummu')){const s=$('save');s.hidden=false;s.download=V.name.replace(/[\\/:*?"<>|]/g,' ').trim()+'.dummu';s.href='#';s.onclick=()=>{if(s.href.startsWith('blob:'))return;s.href=URL.createObjectURL(new Blob([bytes('dummu')],{type:'application/octet-stream'}))}}
+if($('dummu')){const s=$('save');s.hidden=false;s.download=V.name.replace(/[\\/:*?"<>|]/g,' ').trim()+'.momo';s.href='#';s.onclick=()=>{if(s.href.startsWith('blob:'))return;s.href=URL.createObjectURL(new Blob([bytes('dummu')],{type:'application/octet-stream'}))}}
 document.body.classList.add('live');size();
 if(board){const b=B().all;view=fit(b);say();soon();setTimeout(soon,60);
  // too much for the screen: first all of it, small, then in to where it begins
  const k=W<700?.5:.75;if(view.k<k*.8)setTimeout(()=>{if(!P.size&&!moved&&!trail.length&&!reading)glide({k,x:14-b[0]*k,y:72-b[1]*k},900)},900)}else openBook(V.root);
-window.RoughlyView={V,INK,get view(){return view},tap,goTo,back,openBook,openBoard,get at(){return{board,reading}},get pics(){return waiting},glide,fit};
+window.RoughlyView={V,INK,get view(){return view},tap,goTo,back,openBook,openBoard,get at(){return{board,reading}},get pics(){return waiting},glide,fit,get resting(){return !moving&&!stale}};
 };
 const $=i=>document.getElementById(i),MARK='<script type="application/x-dummu" id="dummu">';
 // ---- the lines of the logo, on the button: from a wave to a clear line. They run while a file is being read.
