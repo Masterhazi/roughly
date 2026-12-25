@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://links.masterhazi.workers.dev; script-src 'sha256-ttai8wusi16+KsWcvZHnzmKG7eJWKm6nWY1TaLzfWJs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://links.masterhazi.workers.dev; script-src 'sha256-uIU165pcBs/5UjJ6/K5MjZqZAmz3vG6RD5eouziVYKI='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>A board from Roughly</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="A board for you"><meta property="og:description" content="Tap to open it. Zoom around, open the pages, listen to what was recorded."><meta property="og:site_name" content="Roughly"><meta property="og:image" content="https://masterhazi.github.io/roughly/icon.png">
@@ -319,7 +319,7 @@ $('report').onsubmit=async e=>{e.preventDefault();const kind=new FormData(e.targ
  let r;try{r=await fetch(FROM+name+'/report',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({kind,...($('look').checked?{key}:{})})})}catch(e){}
  b.disabled=false;if(!r||!r.ok&&r.status!==404)return tell(r&&r.status===429?'That was a little fast. Try again in a minute.':'No connection just now. Try again.');
  await shelf('readwrite',s=>s.delete(name)).catch(()=>{});document.body.className='';$('told').hidden=true;for(const n of document.querySelectorAll('#view,#ink,script[id^=s],#report,#flag,#sharp'))n.remove();$('flat').textContent='';document.title='Roughly';
- say('Thank you.','This link is closed now, for everybody. Whoever sent it can\u2019t share anything from their tablet until we have looked at it.')};
+ const shut=r.ok&&(await r.json().catch(()=>({}))).closed;say('Thank you.',shut||r.status===404?'This link is closed now, for everybody, until we have looked at the board.':'We will look at the board. You can close this page.')};
 $('again').onclick=()=>{box=undefined;open()};
 addEventListener('hashchange',()=>location.reload());
 open();
