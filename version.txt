@@ -1,8 +1,10 @@
 # What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
 # code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
-code: 162
-name: 1.0 alpha
-new: The first Roughly for friends.
+code: 165
+name: 1.0.1
+new: Simple papers right when you make a board: dots, lines, grid or plain.
+new: While you are shown around, the search is free, so the reader for your handwriting can be downloaded.
+new: Under PDF it now says in what order a board is printed.
 # A word to everybody, with its own button, until they have used it. Only for builds below message-below.
 # message-id: play-store
 # message: Roughly is in the Play Store now. Please get it from there: from now on it is kept up to date for you.
