@@ -1,10 +1,15 @@
 # What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
 # code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
-code: 165
-name: 1.0.1
-new: Simple papers right when you make a board: dots, lines, grid or plain.
-new: While you are shown around, the search is free, so the reader for your handwriting can be downloaded.
-new: Under PDF it now says in what order a board is printed.
+code: 176
+name: 1.0.2
+new: Your boards on one page as tiles, the one you used last first, with folders. The map is still there: Settings, Look.
+new: Two more looks, Sleek and Corporate. Sleek, Corporate, Metro line and Words can be dark; photos stay white.
+new: Export has a Link: anybody opens your board on any phone, for one day. The chat shows your name and the board.
+new: Crop photos, straighten a page you photographed, and turn whatever the lasso caught.
+new: Three more pens: ballpoint, brush and calligraphy. Hold a pen on the toolbar to choose which ones are there.
+new: All pages of a notebook at once, to put them in another order.
+new: One settings page and shorter menus. The buttons stand right beside what you picked.
+new: More papers (two and four lines, graph, Cornell), more patterns and more sets of colours.
 # A word to everybody, with its own button, until they have used it. Only for builds below message-below.
 # message-id: play-store
 # message: Roughly is in the Play Store now. Please get it from there: from now on it is kept up to date for you.

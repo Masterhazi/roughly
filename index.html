@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4UbqFKz52a3I/CoMZ4WwgGQCMaLijvxsYczzwO4r7Yg='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8HfhJtCHNKbAaGJXmW85zSkY/LpARZ0PluxlliEzhFU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Open a Roughly board</title>
 <meta name="description" content="Somebody sent you a board from Roughly? Pick the file here and it comes alive.">
 <meta name="robots" content="noindex">
@@ -39,13 +39,20 @@ body.reading #book{display:block}
 .sheet img{display:block;width:100%;height:auto}
 .sheet .spot{position:absolute;border:0;padding:0;border-radius:8px;background:#ffd65a3d;cursor:pointer}
 .sheet .spot:hover{background:#ffd65a73}
-.sheet .chip{position:absolute;right:-8px;max-width:190px;background:#fff3cd;border:1.5px solid #e7c14a;border-radius:9px;padding:7px 10px;font-family:inherit;font-weight:700;font-size:13px;line-height:1.25;color:var(--ink);cursor:pointer;text-align:left}
+.sheet .spot.mine{background:none;box-shadow:0 0 0 2.5px var(--c)}
+#links{position:fixed;right:0;top:50%;z-index:5;border:1.5px solid var(--edge);border-right:0;background:var(--sun);color:var(--ink);border-radius:13px 0 0 13px;padding:15px 8px;writing-mode:vertical-rl;font:700 15px/1.2 inherit;font-family:inherit;min-width:42px;cursor:pointer;transform:translate(0,-50%);display:none}body.reading #links.on{display:block}
+/* The links of a page come out from behind the edge, each a card of its own; the page can be read through them. Only their place moves: that is what every graphics chip does by itself. */
+#fan{position:fixed;right:0;top:0;bottom:0;width:min(258px,80vw);z-index:6;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;visibility:hidden;pointer-events:none;padding:72px 0 86px 14px;display:flex;flex-direction:column;gap:9px}#fan::-webkit-scrollbar{display:none}#fan::before,#fan::after{content:"";margin:auto}#fan.on,#fan.back{visibility:visible}#fan.on .c{pointer-events:auto}
+#fan .c{flex:none;display:block;width:calc(100% - 9px);margin-right:9px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;background:rgba(233,248,243,.55);border:1.5px solid rgba(233,248,243,.95);outline:1px solid rgba(53,19,79,.22);border-radius:22px;corner-shape:squircle;padding:10px 15px 10px 14px;transform:translateX(112%)}#fan .c.one{position:absolute;right:0;width:calc(100% - 14px)}
+#fan b,#fan small{display:block;paint-order:stroke fill;-webkit-text-stroke:4.5px rgba(233,248,243,.93);stroke-linejoin:round}#fan b{font-weight:800;font-size:17px;line-height:1.2}#fan b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}#fan small{font-size:13.5px;line-height:1.3;margin-top:2px}
+#fan.on .c{animation:come .4s calc(var(--n)*48ms) cubic-bezier(.25,.9,.35,1) both}#fan.back .c{animation:hide .15s calc(var(--n)*14ms) ease-in both}@keyframes come{0%{transform:translateX(112%)}28%{transform:translateX(86%)}44%{transform:translateX(88%)}84%{transform:translateX(-2.5%)}100%{transform:none}}@keyframes hide{from{transform:none}to{transform:translateX(112%)}}
+#fan.plain{background:var(--glass);border-left:2px solid var(--edge)}#fan.plain .c{background:#fff;animation:none;transform:none}@media(prefers-reduced-motion:reduce){#fan .c{animation:none!important}#fan.on .c{transform:none}}
 .sheet.lit{outline:5px solid var(--sun)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 #tell{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:6;width:min(430px,calc(100vw - 28px));background:#fff;border:1.5px solid var(--edge);border-radius:18px;padding:18px 20px;box-shadow:0 6px 28px #35134f33}
 #tell[hidden]{display:none}#tell p{margin:0 0 14px;font-size:18px;line-height:1.4}
 #tell button{font:700 17px/1 inherit;font-family:inherit;color:var(--ink);background:var(--sun);border:0;border-radius:12px;padding:14px 26px;cursor:pointer}
-@media(max-width:640px){#foot .made{display:none}.bar .name{max-width:46vw}}
+@media(max-width:640px){#foot .made{display:none}body.reading #foot:not(:has(button:not([hidden]),a:not([hidden]))){display:none}.bar .name{max-width:46vw}}
 @media print{.bar,#desk,#book{display:none!important}body.live{position:static;overflow:visible}body.live #flat{display:block}}
 
 #start{--purple:#5b1a86;min-height:100vh;min-height:100dvh;background:#ffe8a3;color:var(--ink);font-family:Anek,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;overflow-x:hidden}
@@ -97,7 +104,7 @@ body.live #start{display:none}
 <ol><li>Open it where you got it, in WhatsApp or Mail. Tap <b>Share</b>, then <b>Save to Files</b>.</li><li>Come back here and tap <b>Choose the file</b>.</li><li>Pick the one that ends in <b>.html</b>.</li></ol></div></section>
 <section class="get" id="get"><div class="in"><h2>Get Roughly</h2>
 <p class="lead">Endless boards and notebooks for your pen. It is free, without ads and without an account. For Android tablets with Android 11 or newer.</p>
-<a class="go" href="Roughly.apk" download>Get Roughly<small>Version 1.0.1, 34 MB</small></a>
+<a class="go" href="Roughly.apk" download>Get Roughly<small>Version 1.0.2, 35 MB</small></a>
 <ol><li>Tap <b>Get Roughly</b> and open the file when it has arrived.</li><li>The first time, Android asks whether your browser may install apps. Allow it, then tap <b>Install</b>.</li><li>Open Roughly. Two boards show you around.</li></ol>
 <p class="stay">You have Roughly already? Install the new one over it: your notes stay as they are.</p>
 <p class="stay">This is an early version, so connect your cloud in the menu: then everything is backed up once a day. Answers to sums are basic maths for now.</p>
@@ -106,6 +113,7 @@ body.live #start{display:none}
 <div id="flat"></div>
 <div id="desk" tabindex="0" role="application" aria-label="The board. Drag to move, pinch or scroll to zoom, tap a card to open it."></div>
 <div id="book"></div>
+<button id="links"></button><div id="fan" role="group" aria-label="Links on this page"></div>
 <div id="tell" role="alertdialog" aria-labelledby="told" hidden><p id="told"></p><button id="ok">OK</button></div>
 <div class="bar" id="top"><button id="back" hidden aria-label="Back">&#8592; Back</button><span class="name" id="name"></span></div>
 <div class="bar" id="foot"><button id="stop" hidden>Stop the sound</button><button id="all">See all</button><button id="other">Another file</button><a id="save" hidden download>Save for Roughly</a><span class="made name">Made with Roughly</span></div>
@@ -200,13 +208,29 @@ const halt=()=>{cancelAnimationFrame(anim);clearTimeout(wait);if(flying){flying=
 const say=()=>{const r=reading&&V.books[reading.book];$('name').textContent=r?r.name:board?B().name:V.name;$('back').hidden=!trail.length;$('all').hidden=!!reading;document.body.classList.toggle('reading',!!reading);document.title=$('name').textContent};
 const keep=()=>({board,view:{...view},reading,scroll:$('book').scrollTop});
 function openBoard(id,look){if(!V.boards[id])return;if(board&&!reading)views[board]={...view};halt();moving=0;reading=null;board=id;view=look||views[id]||fit(B().all);say();soon()}
-function openBook(id,page,spot){const b=V.books[id];if(!b)return;reading={book:id};const h=$('book');h.textContent='';const on=board&&V.looks[B().look];h.style.backgroundColor=on?on.pale:'#eef0f6';const wide=Math.min(900,innerWidth-24-(b.pages.length?0:0));
+function openBook(id,page,spot){const b=V.books[id];if(!b)return;reading={book:id};const h=$('book');h.textContent='';fanShut(true);ties=[];const on=board&&V.looks[B().look];h.style.backgroundColor=on?on.pale:'#eef0f6';const wide=Math.min(900,innerWidth-24-(b.pages.length?0:0));
  for(const p of b.pages){const f=$('p'+p);if(!f)continue;const i=f.querySelector('img'),s=document.createElement('div');s.className='sheet';s.id='o'+p;s.style.width=wide+'px';const m=document.createElement('img');m.src=i.src;m.alt=i.alt;m.width=i.width;m.height=i.height;s.append(m);
-  let last=-1e9;for(const[a,z]of V.links)for(const[here,there]of[[a,z],[z,a]]){const q=V.spots[here];if(!q||!(q.in===p||here===p))continue;const tall=q.in===p?q.tall:i.height/i.width*1000,go=()=>{trail.push(keep());goTo(there)};
-   if(q.in===p){const e=document.createElement('button');e.className='spot';e.setAttribute('aria-label','Go to '+V.spots[there].name);e.style.cssText=`left:${q.box[0]/10}%;top:${q.box[1]/tall*100}%;width:${(q.box[2]-q.box[0])/10}%;height:${(q.box[3]-q.box[1])/tall*100}%`;e.onclick=go;s.append(e)}
-   const e=document.createElement('button');e.className='chip';let y=(q.in===p?q.box[1]:40)/1000*wide;y=Math.max(y,last+46);last=y;e.style.top=y+'px';e.textContent='→ '+V.spots[there].name;e.onclick=go;s.append(e)}
+  for(const[a,z]of V.links)for(const[here,there]of[[a,z],[z,a]]){const q=V.spots[here];if(!q||!(q.in===p||here===p))continue;const tall=q.in===p?q.tall:i.height/i.width*1000;
+   let e=s.querySelector(`[data-of="${here}"]`);
+   if(q.in===p&&!e){e=document.createElement('button');e.className='spot';e.dataset.of=here;e.style.cssText=`left:${q.box[0]/10}%;top:${q.box[1]/tall*100}%;width:${(q.box[2]-q.box[0])/10}%;height:${(q.box[3]-q.box[1])/tall*100}%`;e.onclick=()=>fanOut(ties.filter(t=>t.e===e),e);s.append(e)}
+   if(e)e.setAttribute('aria-label',(e.getAttribute('aria-label')?e.getAttribute('aria-label')+', ':'Linked to ')+V.spots[there].name);
+   ties.push({e,at:e||s,there,name:V.spots[there].name,what:V.spots[there].what||'',go:()=>{trail.push(keep());goTo(there)}})}
   h.append(s)}
- say();const t=page&&$('o'+page);h.scrollTop=t?Math.max(0,t.offsetTop-70+(spot||0)*wide/1000):0;if(t&&spot!==undefined){t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),1500)}h.focus()}
+ say();const t=page&&$('o'+page);h.scrollTop=t?Math.max(0,t.offsetTop-70+(spot||0)*wide/1000):0;if(t&&spot!==undefined){t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),1500)}h.focus();fanCount()}
+// ---- the links of a page: a small tab at the edge, and a card for each when it is tapped (the same in the app: Fan.kt)
+let ties=[],weak=false,slow=0,fanY=0;const HUES=['#b3202c','#6a2fa0','#a34a00','#14703c','#1f5fbf','#b0144f'];
+const fanSeen=()=>ties.filter(t=>{const r=t.at.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-10}).sort((a,b)=>(a.e?1:0)-(b.e?1:0)||a.at.getBoundingClientRect().top-b.at.getBoundingClientRect().top);
+const fanCount=()=>{const n=reading?fanSeen().length:0,b=$('links');b.textContent=n===1?'1 link':n+' links';b.setAttribute('aria-label',b.textContent+' on this page. Show them');b.classList.toggle('on',n>0&&!$('fan').classList.contains('on'))};
+/** Watches the pictures while the cards come. Too few of them, twice in a row, and this device gets a plain list. */
+const fanWatch=ms=>{let n=0;const t0=performance.now(),f=()=>{n++;const t=performance.now()-t0;if(t<ms)return requestAnimationFrame(f);slow=n*1000/t<36?slow+1:0;if(slow>1)weak=true};requestAnimationFrame(f)};
+function fanOut(list,by){if(!list.length)return;const o=$('fan'),all=fanSeen();clearTimeout(fanShut.t);fanY=$('book').scrollTop;o.className=weak?'plain':'';o.textContent='';for(const s of document.querySelectorAll('.spot.mine'))s.classList.remove('mine');
+ list.forEach((t,i)=>{const c=document.createElement('button'),b=document.createElement('b'),k=document.createElement('small'),hue=HUES[Math.max(0,all.indexOf(t))%6];c.className='c';c.style.setProperty('--c',hue);c.style.setProperty('--n',Math.min(i,9));b.textContent=t.name.charAt(0).toUpperCase()+t.name.slice(1);k.textContent=t.what;c.append(b,k);c.onclick=()=>{fanShut(true);t.go()};o.append(c);if(t.e){t.e.style.setProperty('--c',hue);t.e.classList.add('mine')}});
+ if(list.length===1&&by&&!weak){const c=o.firstElementChild,r=by.getBoundingClientRect();c.classList.add('one');const y=r.bottom+9+c.offsetHeight<innerHeight-70?r.bottom+9:r.top-c.offsetHeight-9;c.style.top=Math.max(64,y)+'px'}
+ o.scrollTop=0;$('links').classList.remove('on');requestAnimationFrame(()=>requestAnimationFrame(()=>{o.classList.add('on');if(!weak)fanWatch(400+Math.min(list.length-1,9)*48)}))}
+function fanShut(now){const o=$('fan');if(!o.classList.contains('on'))return;o.classList.remove('on');for(const s of document.querySelectorAll('.spot.mine'))s.classList.remove('mine');const end=()=>{o.className='';o.textContent='';fanCount()};if(now||weak)return end();o.classList.add('back');fanShut.t=setTimeout(end,320)}
+$('links').onclick=()=>fanOut(fanSeen());
+$('book').addEventListener('scroll',()=>{if(Math.abs($('book').scrollTop-fanY)>50)fanShut();clearTimeout(fanCount.t);fanCount.t=setTimeout(fanCount,140)},{passive:true});
+$('book').addEventListener('click',e=>{if(!e.target.closest('button'))fanShut()});
 /** To any place, wherever it is. */
 function goTo(id){const s=V.spots[id];const shine=()=>{lit=id;litTill=performance.now()+1600};
  if(V.boards[id]){return openBoard(id)}
@@ -254,7 +278,17 @@ if(board){const b=B().all;view=fit(b);say();soon();setTimeout(soon,60);
  const k=W<700?.5:.75;if(view.k<k*.8)setTimeout(()=>{if(!P.size&&!moved&&!trail.length&&!reading)glide({k,x:14-b[0]*k,y:72-b[1]*k},900)},900)}else openBook(V.root);
 window.RoughlyView={V,INK,get view(){return view},tap,goTo,back,openBook,openBoard,get at(){return{board,reading}},get pics(){return waiting},glide,fit,get resting(){return !moving&&!stale}};
 };
-const $=i=>document.getElementById(i),MARK='<script type="application/x-dummu" id="dummu">';
+const $=i=>document.getElementById(i);
+/** Takes a board out of the web page that Roughly made, and gives it to the engine of THIS page. */
+function takeOver(html){
+  // Read as a dead document: nothing in it runs, and only what is known is taken over.
+  const d=new DOMParser().parseFromString(html,'text/html'),flat=$('flat');
+  for(const g of d.querySelectorAll('figure')){const i=g.querySelector('img');if(!/^p-?\d+$/.test(g.id)||!i||!/^data:image\//.test(i.getAttribute('src')||''))continue;
+   const n=document.createElement('figure'),c=document.createElement('figcaption'),m=document.createElement('img');n.id=g.id;c.textContent=m.alt=i.alt;m.loading='lazy';m.width=+i.getAttribute('width')||1;m.height=+i.getAttribute('height')||1;m.src=i.getAttribute('src');n.append(c,m);flat.append(n);g.remove()}
+  for(const s of d.querySelectorAll('script[id]')){if(!/^(view|ink|s-?\d+)$/.test(s.id))continue;const n=document.createElement('script');n.type='text/plain';n.id=s.id;n.textContent=s.textContent;document.body.append(n);s.remove()}
+  if(!$('view'))throw new Error('no view');
+}
+const MARK='<script type="application/x-dummu" id="dummu">';
 // ---- the lines of the logo, on the button: from a wave to a clear line. They run while a file is being read.
 const lines=[...document.querySelectorAll('#go path')],still=matchMedia('(prefers-reduced-motion: reduce)');let busy=false,t0=0;
 const wave=t=>lines.forEach((l,n)=>{const h=[6.3,3.6,.4][n]*(busy?1:.8),y=[41,54,67][n];let d='';for(let i=0;i<=24;i++)d+=(i?'L':'M')+(32.7+i*1.778).toFixed(2)+' '+(y-h*Math.sin(i/24*Math.PI*2+t*(n===2?0:1))).toFixed(2);l.setAttribute('d',d)});
@@ -269,12 +303,7 @@ async function open(f){
   const head=await f.slice(0,2048).text();
   if(!/^\s*<!DOCTYPE html>/i.test(head)||!head.includes('content="Roughly"')){
    say(head.startsWith('PK')&&head.includes('application/x-dummu')?'This is a file for the Roughly app on Android. Ask for the same board as a web page: in Roughly that is Export, then Web page.':head.startsWith('%PDF')?'This is a PDF. It opens by itself, in Files or in Mail.':'This file isn\'t a Roughly board. The right one ends in .html.');return work(false)}
-  // Read as a dead document: nothing in it runs, and only what is known is taken over.
-  const d=new DOMParser().parseFromString(await f.slice(0,await end(f)).text(),'text/html'),flat=$('flat');
-  for(const g of d.querySelectorAll('figure')){const i=g.querySelector('img');if(!/^p-?\d+$/.test(g.id)||!i||!/^data:image\//.test(i.getAttribute('src')||''))continue;
-   const n=document.createElement('figure'),c=document.createElement('figcaption'),m=document.createElement('img');n.id=g.id;c.textContent=m.alt=i.alt;m.loading='lazy';m.width=+i.getAttribute('width')||1;m.height=+i.getAttribute('height')||1;m.src=i.getAttribute('src');n.append(c,m);flat.append(n);g.remove()}
-  for(const s of d.querySelectorAll('script[id]')){if(!/^(view|ink|s-?\d+)$/.test(s.id))continue;const n=document.createElement('script');n.type='text/plain';n.id=s.id;n.textContent=s.textContent;document.body.append(n);s.remove()}
-  if(!$('view'))throw new Error('no view');
+  takeOver(await f.slice(0,await end(f)).text());
   start();if(!document.body.classList.contains('live'))throw new Error('not live');scrollTo(0,0);busy=false;
  }catch(e){console.error(e);for(const n of document.querySelectorAll('#view,#ink,script[id^=s]'))n.remove();$('flat').textContent='';work(false);say('This file is damaged, or it didn\'t come across completely. Ask for it once more.')}}
 $('go').onclick=()=>{if(!busy)$('pick').click()};
