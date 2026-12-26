@@ -1,12 +1,11 @@
 # What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
 # code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
-code: 179
-name: 1.0.3
-new: Notes from StarNote and Samsung Notes can move in with every pen line. On the home page: Menu, Bring notes in.
-new: What you wrote on a PDF in Goodnotes or Flexcil is there now, as real ink.
-new: A laser among the pens. What you write with it disappears by itself after two seconds, and is never saved.
-new: A Back up button on the home page. Things over 10 MB are asked about once, all in one list.
-new: "Open with" in your files app offers Roughly for photos, PDFs, Word and PowerPoint.
+code: 183
+name: 1.0.4
+new: Roughly on a phone: the tools sit at your thumb. After Write, one finger writes and two move the page.
+new: No pen for your tablet? A finger can write there too. With a keyboard, a tap on the paper starts a text.
+new: Sums you type or say are answered as well: 14 * 65 =, or rent = 6500 and then 3 x rent =
+new: Elegant, a new look: a home of white marble, lit by the hour of the day, or a dome with your boards around the light.
 # A word to everybody, with its own button, until they have used it. Only for builds below message-below.
 # message-id: play-store
 # message: Roughly is in the Play Store now. Please get it from there: from now on it is kept up to date for you.
