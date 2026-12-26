@@ -1,7 +1,9 @@
 # What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
 # code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
-code: 183
-name: 1.0.4
+code: 187
+name: 1.0.5
+new: Elegant is as sharp as your screen now. On good tablets it was drawn too small and stretched, and so were the little pictures on the home page.
+new: Push a notice to the left or to the right and it is gone. Once your cloud is connected, nobody asks you for it again.
 new: Roughly on a phone: the tools sit at your thumb. After Write, one finger writes and two move the page.
 new: No pen for your tablet? A finger can write there too. With a keyboard, a tap on the paper starts a text.
 new: Sums you type or say are answered as well: 14 * 65 =, or rent = 6500 and then 3 x rent =
