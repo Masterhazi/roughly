@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+Rvy4Dwo8sBK22jucJjgRYkQcW27hV5KfwEQ5Fgc6A='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF2bYkz4QtVPV2LZ5IcP+OOhsftfwxlDQZfh9pH3LLE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Roughly: endless boards and notebooks for your pen</title>
 <meta name="description" content="Write by hand on endless boards and in notebooks, record while you write, and find every word again. Free, for Android tablets and phones.">
 <meta name="robots" content="noindex">
@@ -109,7 +109,7 @@ body.live #start{display:none}
 <div class="hero"><div><h1>Endless boards and notebooks for your pen.</h1>
 <p class="lead">Write by hand, record while you write, and find every word again. It is free, without ads and without an account.</p>
 <a class="go" href="Roughly.apk" download>Get Roughly</a>
-<p class="size">Version 1.0.5, 36 MB. For Android tablets and phones with Android 11 or newer.</p></div>
+<p class="size">Version 1.0.7, 37 MB. For Android tablets and phones with Android 11 or newer.</p></div>
 <img class="art" src="icon.png" alt="" width="330" height="330"></div></div>
 <section class="can"><div class="in"><h2>What you can do with it</h2>
 <ul><li><b>Write without an edge</b>A board goes on in every direction. If you like pages better, take a notebook.</li>
@@ -132,7 +132,7 @@ body.live #start{display:none}
 <button id="links"></button><div id="fan" role="group" aria-label="Links on this page"></div>
 <div id="tell" role="alertdialog" aria-labelledby="told" hidden><p id="told"></p><button id="ok">OK</button></div>
 <div class="bar" id="top"><button id="back" hidden aria-label="Back">&#8592; Back</button><span class="name" id="name"></span></div>
-<div class="bar" id="foot"><button id="stop" hidden>Stop the sound</button><button id="all">See all</button><button id="other">Another file</button><a id="save" hidden download>Save for Roughly</a><span class="made name">Made with Roughly</span></div>
+<div class="bar" id="foot"><button id="tapes" hidden aria-haspopup="true">Recordings</button><button id="stop" hidden>Stop the sound</button><button id="all">See all</button><button id="other">Another file</button><a id="save" hidden download>Save for Roughly</a><span class="made name">Made with Roughly</span></div>
 
 <script>(()=>{'use strict';
 const start=()=>{const $=i=>document.getElementById(i);
@@ -221,7 +221,7 @@ const glide=(to,ms=700)=>{cancelAnimationFrame(anim);clearTimeout(wait);clearTim
  ready();if(!waiting)return off();const asked=performance.now(),look=()=>{if(waiting&&performance.now()-asked<700){wait=setTimeout(look,30);return}ready();off()};wait=setTimeout(look,30)};
 const halt=()=>{cancelAnimationFrame(anim);clearTimeout(wait);if(flying){flying=false;rest()}};
 // ---- going places
-const say=()=>{const r=reading&&V.books[reading.book];$('name').textContent=r?r.name:board?B().name:V.name;$('back').hidden=!trail.length;$('all').hidden=!!reading;document.body.classList.toggle('reading',!!reading);document.title=$('name').textContent};
+const say=()=>{const r=reading&&V.books[reading.book];$('name').textContent=r?r.name:board?B().name:V.name;$('back').hidden=!trail.length;$('all').hidden=!!reading;$('tapes').hidden=!!reading||!V.sounds.some(s=>s.on===board);document.body.classList.toggle('reading',!!reading);document.title=$('name').textContent};
 const keep=()=>({board,view:{...view},reading,scroll:$('book').scrollTop});
 function openBoard(id,look){if(!V.boards[id])return;if(board&&!reading)views[board]={...view};halt();moving=0;reading=null;board=id;view=look||views[id]||fit(B().all);say();soon()}
 function openBook(id,page,spot){const b=V.books[id];if(!b)return;reading={book:id};const h=$('book');h.textContent='';fanShut(true);ties=[];const on=board&&V.looks[B().look];h.style.backgroundColor=on?on.pale:'#eef0f6';const wide=Math.min(900,innerWidth-24-(b.pages.length?0:0));
@@ -259,8 +259,11 @@ $('back').onclick=back;$('all').onclick=()=>glide(fit(B().all));
 // ---- recordings: the ink keeps step
 let playing=null;
 const stop=()=>{if(playing){playing.a.pause();playing=null}$('stop').hidden=true;soon()};
-const play=(i,ms)=>{const s=V.sounds[i];if(!s)return;if(!playing||playing.i!==i){stop();const b=bytes('s'+s.id);if(!b)return;const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/ogg'})));playing={i,a};a.onended=stop;a.onerror=()=>{stop();alertBar('This browser can\'t play the recording')}}if(ms!==undefined)playing.a.currentTime=Math.max(0,ms/1000-.4);playing.a.play().catch(()=>{});$('stop').hidden=false;soon()};
+const play=(i,ms)=>{const s=V.sounds[i];if(!s)return;if(!playing||playing.i!==i){stop();const b=bytes('s'+s.id);if(!b)return;const a=new Audio(URL.createObjectURL(new Blob([b],{type:$('s'+s.id).type||'audio/ogg'})));playing={i,a};a.onended=stop;a.onerror=()=>{stop();alertBar('This browser can\'t play the recording')}}if(ms!==undefined)playing.a.currentTime=Math.max(0,ms/1000-.4);playing.a.play().catch(()=>{});$('stop').hidden=false;soon()};
 $('stop').onclick=stop;
+/** Every recording of the board, whether it lies on it or not: the same cards from the edge as for links. */
+$('tapes').onclick=()=>{const o=$('fan');if(o.classList.contains('on'))return fanShut();clearTimeout(fanShut.t);o.className='plain';o.textContent='';
+ V.sounds.forEach((s,i)=>{if(s.on!==board)return;const c=document.createElement('button'),b=document.createElement('b'),k=document.createElement('small'),t=Math.round(s.long/1000);c.className='c';c.style.setProperty('--c','#d81b72');b.textContent=s.name;k.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');c.append(b,k);c.onclick=()=>{fanShut(true);play(i)};o.append(c)});o.scrollTop=0;o.classList.add('on')};
 const tell=t=>{$('told').textContent=t;$('tell').hidden=false;$('ok').focus()};$('ok').onclick=()=>{$('tell').hidden=true;C.focus()};
 const alertBar=t=>{const n=$('name'),w=n.textContent;n.textContent=t;setTimeout(()=>{if(n.textContent===t)n.textContent=w},2600)};
 // ---- fingers, mouse, keys
@@ -277,7 +280,7 @@ function tap(px,py){const x=(px-view.x)/view.k,y=(py-view.y)/view.k,b=B(),r=10/v
  if(/^https?:\/\//i.test(card.web||''))return void window.open(card.web,'_blank','noopener');
  if(card.kind==='link')tell('This is only a picture of the video. To watch all of it, ask whoever sent you this for the Roughly file, and open that in the Roughly app on an Android tablet.')}
 const P=new Map();let was=null,moved=false,down=0,fling=null;
-C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);halt();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=false;down=performance.now();fling=null}was=null;C.classList.add('held')});
+C.addEventListener('pointerdown',e=>{fanShut();C.setPointerCapture(e.pointerId);halt();P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=false;down=performance.now();fling=null}was=null;C.classList.add('held')});
 C.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const p=[...P.values()].slice(0,2),n=p.length,x=p.reduce((s,q)=>s+q[0],0)/n,y=p.reduce((s,q)=>s+q[1],0)/n,d=n>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0,t=performance.now();
  if(was&&was.n===n){if(!moved&&Math.hypot(x-was.sx,y-was.sy)<7&&n<2)return;moved=true;const k=Math.min(8,Math.max(.03,view.k*(d&&was.d?d/was.d:1))),q=k/view.k;view={k,x:x-(was.x-view.x)*q,y:y-(was.y-view.y)*q};const dt=Math.max(1,t-was.t);fling=n===1?[.7*(fling?fling[0]:0)+.3*(x-was.x)/dt,.7*(fling?fling[1]:0)+.3*(y-was.y)/dt,t]:null;moving=1;step();rest();was={...was,x,y,d,t}}else was={x,y,d,n,t,sx:x,sy:y}});
 const up=e=>{if(!P.delete(e.pointerId))return;if(P.size){was=null;moved=true;return}C.classList.remove('held');if(!moved&&e.type==='pointerup'&&performance.now()-down<600)return tap(e.clientX,e.clientY);

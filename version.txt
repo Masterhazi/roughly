@@ -1,13 +1,15 @@
 # What every Roughly that was given away looks at once a day. It lies beside the page: masterhazi.github.io/roughly/version.txt
 # code: the number of the build (versionCode). Whoever has a smaller one is told. A test reads this file before it goes out.
-code: 187
-name: 1.0.5
-new: Elegant is as sharp as your screen now. On good tablets it was drawn too small and stretched, and so were the little pictures on the home page.
-new: Push a notice to the left or to the right and it is gone. Once your cloud is connected, nobody asks you for it again.
-new: Roughly on a phone: the tools sit at your thumb. After Write, one finger writes and two move the page.
-new: No pen for your tablet? A finger can write there too. With a keyboard, a tap on the paper starts a text.
-new: Sums you type or say are answered as well: 14 * 65 =, or rent = 6500 and then 3 x rent =
-new: Elegant, a new look: a home of white marble, lit by the hour of the day, or a dome with your boards around the light.
+code: 248
+name: 1.0.7
+new: The same notes on your tablet and your phone. Sign in at Google once, and what you write, move or rub out on one shows up on the other.
+new: Tables: Add, then Table. What you write in a table belongs to it and moves along with it.
+new: StarNote and Samsung Notes: bring your notes in with their pictures, stickers, tables, texts and recordings. Every StarNote pen becomes the same pen here.
+new: PDFs from Goodnotes and Flexcil become notebooks, with your writing as real ink.
+new: Big boards are quick: moving a lot, undo and rubbing out, also with many thousands of lines.
+new: Recordings: while one plays, your writing grows on the page the way you wrote it. All of a board's recordings are in a drawer behind the microphone.
+new: Photos and stickers can go in front or behind, and be saved as a picture with what you wrote on them.
+new: Quieter dots on the boards, an Elegant look that follows the clock, and many small things put right.
 # A word to everybody, with its own button, until they have used it. Only for builds below message-below.
 # message-id: play-store
 # message: Roughly is in the Play Store now. Please get it from there: from now on it is kept up to date for you.
